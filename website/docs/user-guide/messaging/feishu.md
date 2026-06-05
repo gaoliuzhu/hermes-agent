@@ -237,11 +237,27 @@ FEISHU_GROUP_POLICY=allowlist   # default
 
 In all modes, the bot must be explicitly @mentioned (or @all) in the group before the message is processed. Direct messages always bypass this gate.
 
-Set `FEISHU_REQUIRE_MENTION=false` to let Hermes read all group traffic without requiring an @mention:
+Set `FEISHU_REQUIRE_MENTION=false` to let Hermes read all group traffic and treat every group message as a normal request:
 
 ```bash
 FEISHU_REQUIRE_MENTION=false
 ```
+
+If you want a passive-listener mode instead — Hermes should ingest group traffic for context, but only reply when someone explicitly @mentions the bot — keep `FEISHU_REQUIRE_MENTION=true` and enable:
+
+```bash
+FEISHU_OBSERVE_UNMENTIONED_GROUP_MESSAGES=true
+```
+
+Equivalent `config.yaml` example:
+
+```yaml
+feishu:
+  require_mention: true
+  observe_unmentioned_group_messages: true
+```
+
+With that combination, ordinary group chatter is appended to the shared group transcript as context-only observed messages, while actual agent dispatch still requires an explicit @mention.
 
 For per-chat control, set `require_mention` on a `group_rules` entry — see [Per-Group Access Control](#per-group-access-control) below.
 
